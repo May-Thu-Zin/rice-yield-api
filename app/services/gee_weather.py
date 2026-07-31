@@ -1,7 +1,22 @@
 import ee
 from datetime import datetime
+import os
+import json
+from google.oauth2 import service_account
 
-ee.Initialize(project='maythu-123')
+service_account_info = json.loads(
+    os.environ["EARTH_ENGINE_CREDENTIALS"]
+)
+
+credentials = service_account.Credentials.from_service_account_info(
+    service_account_info,
+    scopes=["https://www.googleapis.com/auth/cloud-platform"]
+)
+
+ee.Initialize(
+    credentials,
+    project="maythu-123"
+)
 
 def get_rainfall(latitude, longitude, year, month):
 
