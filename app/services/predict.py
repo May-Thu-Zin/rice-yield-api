@@ -220,10 +220,12 @@ def make_prediction(data):
     prediction = model.predict(X)
 
     predicted_yield = float(prediction[0])
+    r2 = model_r2[month]
 
     print("Predicted Yield:", predicted_yield)
 
     return {
         "month": month,
-        "predicted_yield": predicted_yield
+        "predicted_yield": predicted_yield,
+        "model_r2":r2
     }
