@@ -40,6 +40,15 @@ models = {
     10: October,
     11: November
 }
+model_r2 = {
+    5: 0.96413,
+    6: 0.96339,
+    7: 0.96148,
+    8: 0.96073,
+    9: 0.95871,
+    10: 0.96010,
+    11: 0.96496,
+}
 #-------------------------------Rainfall and Temperature Columns------------------------------------
 rainfall_columns = {
          5: ["May_Rainfall"],
