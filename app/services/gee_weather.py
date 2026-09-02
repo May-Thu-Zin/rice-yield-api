@@ -4,6 +4,11 @@ import os
 import json
 from google.oauth2 import service_account
 
+import os
+
+print("EARTH ENGINE VARIABLE EXISTS:",
+      "EARTH_ENGINE_CREDENTIALS" in os.environ)
+
 service_account_info = json.loads(
     os.environ["EARTH_ENGINE_CREDENTIALS"]
 )
