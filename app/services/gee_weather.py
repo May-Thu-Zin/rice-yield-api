@@ -6,22 +6,44 @@ from google.oauth2 import service_account
 
 import os
 
-print("EARTH ENGINE VARIABLE EXISTS:",
-      "EARTH_ENGINE_CREDENTIALS" in os.environ)
+credentials_json = os.getenv("EARTH_ENGINE_CREDENTIALS")
 
-service_account_info = json.loads(
-    os.environ["EARTH_ENGINE_CREDENTIALS"]
+print(
+    "EARTH ENGINE VARIABLE EXISTS:",
+    credentials_json is not None
 )
 
-credentials = service_account.Credentials.from_service_account_info(
-    service_account_info,
-    scopes=["https://www.googleapis.com/auth/cloud-platform"]
-)
+if not credentials_json:
+    raise RuntimeError(
+        "EARTH_ENGINE_CREDENTIALS is not set in Railway Variables"
+    )
 
-ee.Initialize(
-    credentials,
-    project="maythu-123"
-)
+try:
+    service_account_info = json.loads(credentials_json)
+
+    credentials = service_account.Credentials.from_service_account_info(
+        service_account_info,
+        scopes=[
+            "https://www.googleapis.com/auth/cloud-platform"
+        ]
+    )
+
+    ee.Initialize(
+        credentials,
+        project="maythu-123"
+    )
+
+    print("Earth Engine initialized successfully.")
+
+except json.JSONDecodeError as e:
+    raise RuntimeError(
+        "EARTH_ENGINE_CREDENTIALS contains invalid JSON"
+    ) from e
+
+except Exception as e:
+    raise RuntimeError(
+        f"Earth Engine initialization failed: {e}"
+    ) from e
 
 def get_rainfall(latitude, longitude, year, month):
 
